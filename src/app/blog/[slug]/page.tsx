@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import InlineText from "@/components/blog/InlineText";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import { posts, getPost } from "@/lib/blog";
 import { profile } from "@/lib/data";
@@ -28,7 +30,7 @@ export async function generateMetadata({
   // Share card rendered at build time by app/og/[file]/route.tsx.
   const ogImage = absAsset(`/og/${post.slug}.png`);
   return {
-    title: `${post.title} | ${profile.name}`,
+    title: post.seoTitle ?? `${post.title} | ${profile.name}`,
     description: post.excerpt,
     alternates: { canonical: url },
     openGraph: {
@@ -116,14 +118,13 @@ export default async function BlogPostPage({
         </header>
 
         <figure className="mt-10 overflow-hidden rounded-2xl border border-line/10 bg-surface">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          {/* next/image does not add basePath to src, so asset() still wraps it */}
+          <Image
             src={asset(post.cover)}
             alt={post.coverAlt}
             width={1200}
             height={800}
-            fetchPriority="high"
-            decoding="async"
+            preload
             className="aspect-[21/10] w-full object-cover"
           />
         </figure>
@@ -133,8 +134,30 @@ export default async function BlogPostPage({
             <section key={i}>
               {s.heading && <h2>{s.heading}</h2>}
               {s.paragraphs.map((p, j) => (
-                <p key={j}>{p}</p>
+                <p key={j}>
+                  <InlineText text={p} />
+                </p>
               ))}
+              {s.list && (
+                <ol>
+                  {s.list.map((item, j) => (
+                    <li key={j}>
+                      <InlineText text={item} />
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {s.image && (
+                <figure>
+                  <Image
+                    src={asset(s.image.src)}
+                    alt={s.image.alt}
+                    width={s.image.width}
+                    height={s.image.height}
+                    className="w-full object-cover"
+                  />
+                </figure>
+              )}
             </section>
           ))}
         </article>
