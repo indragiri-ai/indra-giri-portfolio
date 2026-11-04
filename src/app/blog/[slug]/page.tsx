@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import InlineText from "@/components/blog/InlineText";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
-import { posts, getPost } from "@/lib/blog";
+import { posts, getPost, getRedirectTarget } from "@/lib/blog";
 import { profile } from "@/lib/data";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -15,7 +15,17 @@ import { absUrl, absAsset } from "@/lib/site";
 import { overviewPostSlugs } from "@/lib/ai-education";
 
 export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+  // Old slugs still get a static page, which only redirects to the new URL.
+  return posts.flatMap((p) => [p.slug, ...(p.redirectFrom ?? [])]).map((slug) => ({ slug }));
+}
+
+/** Strips InlineText marks for JSON-LD; a link whose label is a site path becomes an absolute URL. */
+function plainText(text: string): string {
+  return text
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, (_, label: string) =>
+      label.startsWith("/") ? absUrl(label) : label,
+    );
 }
 
 export async function generateMetadata({
@@ -25,7 +35,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) return { title: `Blog | ${profile.name}` };
+  if (!post) {
+    const target = getRedirectTarget(slug);
+    if (target) {
+      return {
+        title: target.seoTitle ?? `${target.title} | ${profile.name}`,
+        alternates: { canonical: absUrl(`/blog/${target.slug}`) },
+        robots: { index: false, follow: true },
+      };
+    }
+    return { title: `Blog | ${profile.name}` };
+  }
   const url = absUrl(`/blog/${post.slug}`);
   // Share card rendered at build time by app/og/[file]/route.tsx.
   const ogImage = absAsset(`/og/${post.slug}.png`);
@@ -61,7 +81,26 @@ export default async function BlogPostPage({
 }) {
   const { slug } = await params;
   const post = getPost(slug);
-  if (!post) notFound();
+  if (!post) {
+    const target = getRedirectTarget(slug);
+    if (!target) notFound();
+    // Static hosting has no server redirects, and Next's redirect() in an
+    // export only redirects with JavaScript. A meta refresh (hoisted into
+    // <head> by React) works for every visitor and crawler.
+    const to = `/blog/${target.slug}/`;
+    return (
+      <main className="mx-auto max-w-3xl px-6 py-40 sm:px-10">
+        <meta httpEquiv="refresh" content={`0;url=${asset(to)}`} />
+        <p className="text-muted">
+          This article has moved to{" "}
+          <Link href={to} className="text-accent-text underline">
+            {target.title}
+          </Link>
+          .
+        </p>
+      </main>
+    );
+  }
 
   const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
   const idx = sorted.findIndex((p) => p.slug === post.slug);
@@ -73,7 +112,11 @@ export default async function BlogPostPage({
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    image: absAsset(`/og/${post.slug}.png`),
+    // Cover photo first when it is a raster (Google ignores SVG), then the share card.
+    image: [
+      ...(/\.(jpe?g|png|webp)$/i.test(post.cover) ? [absAsset(post.cover)] : []),
+      absAsset(`/og/${post.slug}.png`),
+    ],
     datePublished: post.date,
     dateModified: post.modified ?? post.date,
     inLanguage: "en",
@@ -83,9 +126,23 @@ export default async function BlogPostPage({
     keywords: post.tags.join(", "),
   };
 
+  // Same text as the visible FAQ below.
+  const faqJsonLd = post.faq?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faq.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: plainText(f.a) },
+        })),
+      }
+    : null;
+
   return (
     <>
       <JsonLd data={blogPostingJsonLd} />
+      {faqJsonLd && <JsonLd data={faqJsonLd} />}
       <BreadcrumbJsonLd
         trail={[
           { name: "Blog", path: "/blog" },
@@ -129,6 +186,15 @@ export default async function BlogPostPage({
           />
         </figure>
 
+        {post.summary && (
+          <aside className="mt-12 rounded-2xl border border-accent/25 bg-accent/[0.06] p-7 sm:p-8">
+            <div className="font-mono text-xs uppercase tracking-[0.16em] text-accent-text">
+              In short
+            </div>
+            <p className="mt-3 text-[1.05rem] leading-[1.8] text-fg/90">{post.summary}</p>
+          </aside>
+        )}
+
         <article className="article-body mt-12">
           {post.sections.map((s, i) => (
             <section key={i}>
@@ -160,7 +226,32 @@ export default async function BlogPostPage({
               )}
             </section>
           ))}
+
+          {/* FAQ: same text as the FAQPage JSON-LD above */}
+          {post.faq?.length ? (
+            <section>
+              <h2>Frequently asked questions</h2>
+              <div className="space-y-4">
+                {post.faq.map((f) => (
+                  <div key={f.q} className="panel p-6 sm:p-7">
+                    <h3 className="font-display text-xl font-semibold leading-snug text-fg">
+                      {f.q}
+                    </h3>
+                    <p className="!mb-0 mt-3">
+                      <InlineText text={f.a} />
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
         </article>
+
+        {post.sourceNote && (
+          <p className="mt-10 border-t border-line/10 pt-6 text-sm leading-relaxed text-muted">
+            {post.sourceNote}
+          </p>
+        )}
 
         {/* link up to the AI in education pillar page */}
         {overviewPostSlugs.includes(post.slug) && (
@@ -201,8 +292,15 @@ export default async function BlogPostPage({
             {profile.initials}
           </div>
           <div className="flex-1">
-            <div className="font-display text-lg font-semibold text-fg">{profile.name}</div>
-            <p className="mt-1 text-sm leading-relaxed text-muted">{profile.tagline}</p>
+            <Link
+              href="/"
+              className="font-display text-lg font-semibold text-fg transition-colors hover:text-accent-text"
+            >
+              {profile.name}
+            </Link>
+            <p className="mt-1 text-sm leading-relaxed text-muted [&_a]:text-accent-text [&_a]:underline [&_a]:underline-offset-2">
+              {post.authorBio ? <InlineText text={post.authorBio} /> : profile.tagline}
+            </p>
           </div>
           <Link href="/#contact" className="btn-ghost whitespace-nowrap !px-6 !py-3">
             Get in touch
