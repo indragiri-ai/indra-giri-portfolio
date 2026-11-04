@@ -88,7 +88,7 @@ export const handbook = {
 export const readMore = {
   heading: "Read more",
   slugs: [
-    "six-government-schools-taught-me-about-ai",
+    "ai-education-nepal-six-schools",
     "teachers-need-ai-skills-before-ai-tools",
     "ai-tutor-not-ghostwriter",
     "rethinking-assessment-in-the-age-of-ai",

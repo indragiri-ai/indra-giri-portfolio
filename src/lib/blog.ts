@@ -41,23 +41,65 @@ export interface BlogPost {
   cover: string; // SVG or photo in /images/blog/, 1200x800
   coverAlt: string;
   sections: BlogSection[];
+  /** Old slugs that should redirect here (static meta refresh, not in the sitemap). */
+  redirectFrom?: string[];
+  /** Short "In short" callout above the body. */
+  summary?: string;
+  /** Visible Q&As after the body, mirrored in FAQPage JSON-LD. Inline marks allowed. */
+  faq?: { q: string; a: string }[];
+  /** Source line shown after the FAQ, at the very end of the article. */
+  sourceNote?: string;
+  /** Replaces the generic tagline in the author card. Inline marks allowed. */
+  authorBio?: string;
 }
 
 export const posts: BlogPost[] = [
   {
-    slug: "six-government-schools-taught-me-about-ai",
+    slug: "ai-education-nepal-six-schools",
+    // First published under this slug on 2026-11-04; the old URL redirects here.
+    redirectFrom: ["six-government-schools-taught-me-about-ai"],
     title: "What six government schools taught me about AI in Nepali classrooms",
-    seoTitle: "AI in Education in Nepal: What Six Government Schools Taught Me | Indra Giri",
+    // The longer "What Six Government Schools Taught Me" version ran to 63
+    // characters before the brand, so the title tag uses the shorter form.
+    seoTitle: "AI in Education in Nepal: Lessons From Six Schools | Indra Giri",
     excerpt:
-      "Lessons from training more than 70 community school teachers in Nepal to use AI.",
-    date: "2026-11-03",
-    displayDate: "November 3, 2026",
+      "What I learned training 70+ community school teachers to use AI in Nepal, from lesson planning to a Class 10 maths assistant, and what should change.",
+    date: "2026-11-04",
+    displayDate: "November 4, 2026",
     category: "Teaching & Learning",
-    readTime: "6 min read",
+    readTime: "8 min read",
     tags: ["AI in education", "Teachers", "Nepal"],
     // From source-images/training_photos/Sewa_sadan
     cover: "/images/blog/six-schools-cover.jpg",
-    coverAlt: "Teachers and the training team in a group photo outside Sewa Sadan School after an AI for Teachers workshop",
+    coverAlt: "Teachers at Sewa Sadan School in Kathmandu with the trainers in a group photo after an AI for Teachers training workshop",
+    summary:
+      "In a few months I have trained more than 70 teachers in 6 community schools across 3 districts in Nepal to use AI. The biggest lesson was not about saving time on paperwork. It was that AI helps most when it explains a hard concept to a student who did not understand it the first time. Teachers are curious, not resistant. What they lack is support and simple guidance.",
+    faq: [
+      {
+        q: "How are community school teachers in Nepal using AI?",
+        a: "Most are learning on their own. In a 2026 study by the Ministry of Education and Sports and British Council Nepal, 76 % of 815 teachers had already used generative AI. In our training, teachers use it most for lesson plans, question papers and teaching materials, and increasingly to explain hard concepts with 3D models and classroom games.",
+      },
+      {
+        q: "Can teachers trust tools like ChatGPT and Gemini?",
+        a: "Not blindly. These tools predict words and can be confidently wrong. Teachers should check what AI produces, trace at least one fact to its source, and never put students' personal information into an AI tool.",
+      },
+      {
+        q: "Which AI tools are best for Nepali teachers?",
+        a: "There is no single best tool. In our workshops we use ChatGPT, Gemini, Gemini Gems, Gemini Notebook and Claude. What matters more than the tool is knowing how to prompt it and how to check its output.",
+      },
+      {
+        q: "Is there official guidance for AI use in Nepal's schools?",
+        a: "Nepal has a National AI Policy 2082, but there is still no simple classroom-level guidance a teacher can follow. Short interim guidance for schools, on what is allowed, what to avoid and how to protect students' data, would help.",
+      },
+      {
+        q: "How can a school get AI training for its teachers?",
+        a: "Through Sankhya AI's AI for Teachers programme. See the programme and get in touch at [/ai/training/](/ai/training/).",
+      },
+    ],
+    sourceNote:
+      "Source for the national figures: \"Nepali teachers have found their way to AI. Can our education system keep up?\", The Kathmandu Post, 2 October 2026.",
+    authorBio:
+      "Indra Giri is an economist and AI trainer in Kathmandu, Nepal. He works on [AI in education in Nepal](/ai/education/) and runs Sankhya AI's AI for Teachers programme for community schools.",
     sections: [
       {
         paragraphs: [
@@ -84,7 +126,7 @@ export const posts: BlogPost[] = [
         image: {
           // From source-images/training_photos/Pashupati_mitra
           src: "/images/blog/six-schools-training-session.jpg",
-          alt: "Indra Giri presenting the three workshop sessions on a classroom screen at Pashupati Mitra School",
+          alt: "Indra Giri explaining the three workshop sessions on a classroom screen during AI for Teachers training at Pashupati Mitra School",
           width: 1280,
           height: 591,
         },
@@ -99,7 +141,7 @@ export const posts: BlogPost[] = [
         image: {
           // From source-images/training_photos/Durbar_high_School
           src: "/images/blog/six-schools-teachers-preparing.jpg",
-          alt: "Teachers at Durbar School writing and planning their own lesson materials around a workshop table",
+          alt: "Teachers at Durbar High School planning their own lesson materials with notebooks and laptops during an AI for Teachers workshop",
           width: 1200,
           height: 900,
         },
@@ -128,7 +170,6 @@ export const posts: BlogPost[] = [
           "Over the coming months I will share what we learn every week, on this blog and on LinkedIn. We are measuring change with short surveys before the training, after it, and one month later, and I will publish the results. I will also share free prompts and guides for teachers in English and Nepali.",
           "If you are a teacher, headteacher, education officer or researcher and would like to work together, or would like a [workshop for your school](/ai/training/), please [get in touch through my website](/#contact).",
           "Free resource: download AI for Teachers: A Practical Handbook, with step-by-step guides and 30 ready prompts for Nepali teachers: [https://indragiri.com.np/projects/](/projects/)",
-          "Source for the national figures: \"Nepali teachers have found their way to AI. Can our education system keep up?\", The Kathmandu Post, 2 October 2026.",
         ],
       },
     ],
@@ -547,6 +588,11 @@ export const posts: BlogPost[] = [
 
 export function getPost(slug: string): BlogPost | undefined {
   return posts.find((p) => p.slug === slug);
+}
+
+/** The post an old slug now points to, if any (see `redirectFrom`). */
+export function getRedirectTarget(slug: string): BlogPost | undefined {
+  return posts.find((p) => p.redirectFrom?.includes(slug));
 }
 
 export const blogIntro =
