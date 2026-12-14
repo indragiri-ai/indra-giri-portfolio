@@ -55,6 +55,84 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "do-ai-tutors-help-students-learn",
+    title: "Do AI tutors help students learn? A new trial gives an honest answer",
+    seoTitle: "Do AI Tutors Help Students Learn? What a New Trial Shows | Indra Giri",
+    excerpt:
+      "A new UK trial tested AI tutors against human tutors in 10 schools. Students did better on the next question but not on the big maths test. Here is what that means for Nepal.",
+    date: "2026-12-15",
+    displayDate: "December 15, 2026",
+    category: "AI Policy",
+    readTime: "5 min read",
+    tags: ["AI in education", "Research", "Nepal"],
+    cover: "/images/blog/do-ai-tutors-help-students-learn.svg",
+    coverAlt: "A chat bubble beside two bar charts: a tall bar for in-the-moment answers and two equal bars for the end-of-term test",
+    summary:
+      "AI tutors can help students fix a mistake in the moment. But a new trial in UK schools found they did not raise scores on a proper maths test after 10 weeks. Human tutors did not either. So an AI tutor is not a quick fix for learning, and Nepal should plan with that in mind.",
+    sourceNote:
+      "Sources: [The 74, \"5 things you should know about new AI tutor study\", December 2026](https://www.the74million.org/article/five-things-you-should-know-about-new-ai-tutor-study/). [Oreopoulos and Low, \"One Click Away: AI Tutoring with Khanmigo in a Two-Year School Experiment\", NBER Working Paper 35620, 2026](https://www.nber.org/papers/w35620). [World Bank blog on the Nigeria ChatGPT tutoring trial](https://blogs.worldbank.org/en/developmenttalk/addressing-the-learning-crisis-with-generative-ai--lessons-from-). [Government of Nepal, policies and programmes FY 2083/84, via Edusanjal](https://edusanjal.com/news/government-unveils-education-policies-for-fy-2083-84/). Related: [Teacher use of AI has plateaued. What it really takes](/blog/teacher-ai-use-has-plateaued/).",
+    authorBio:
+      "Indra Giri is an economist and AI trainer in Kathmandu, Nepal. He works on [AI in education in Nepal](/ai/education/) and runs Sankhya AI's AI for Teachers programme for community schools.",
+    sections: [
+      {
+        heading: "What the trial did",
+        paragraphs: [
+          "Last week, The 74 reported on a new study by Eedi, a London education company, and Google DeepMind. It is one of the most careful tests of AI tutors so far.",
+          "They worked with about 1,200 secondary students in 10 public schools in the UK. For 10 weeks, students practised maths for one class period a week, with a teacher in the room. When a student got a question wrong, they got one of four kinds of help:",
+        ],
+        list: [
+          "The normal hint from the app.",
+          "A chat with a real human tutor.",
+          "An AI tutor, where a human checked each message before the student saw it.",
+          "An AI tutor that also knew the student's past mistakes.",
+        ],
+      },
+      {
+        paragraphs: [
+          "Students were randomly put into one group, so the comparison is fair.",
+        ],
+      },
+      {
+        heading: "What they found",
+        paragraphs: [
+          "Three things stand out.",
+          "First, tutoring helped in the moment. After any kind of tutoring, students got the next question right about 56 to 58 percent of the time. With the normal app hint, it was 43 percent. And the AI tutor did about as well as the human tutor.",
+          "Second, it did not show up on the real test. On a standard maths test at the end, students who had AI tutoring did no better than students who just had normal practice. Students with human tutors did slightly worse.",
+          "Third, giving the AI more information about each student did not help much.",
+          "There were also some mistakes. Out of thousands of AI messages, 11 had wrong maths, and 7 of those reached students. Human tutors made mistakes too. And about 1 in 5 students never replied when the tutor appeared.",
+        ],
+      },
+      {
+        heading: "What this tells us",
+        paragraphs: [
+          "I think this is an honest and useful result.",
+          "It says something many of us suspected. Fixing one wrong answer is not the same as learning maths. A student can get the next question right with help, and still not understand the topic a week later.",
+          "It also matches other studies. A two-year trial of the Khanmigo AI tutor in 18 US schools found only small gains, because most students did not really talk to the tutor. They clicked and moved on. A trial in Nigeria, supported by the World Bank, found bigger gains. But there, teachers ran the sessions, introduced the topic first, and used the AI as one part of a planned lesson.",
+          "So the tool alone is not the answer. How it is used is the answer.",
+        ],
+      },
+      {
+        heading: "What this means for Nepal",
+        paragraphs: [
+          "Nepal has promised AI-based learning in 10,000 community schools. Companies will soon offer AI tutors to our schools, often free at the start. Here is what I would keep in mind.",
+          "**Do not expect quick exam results.** If a tutor did not lift test scores in well-equipped UK schools in 10 weeks, it will not do it here by itself. We should be honest about that with parents and with the government.",
+          "**Keep the teacher at the centre.** The trials that worked best had a teacher planning the lesson and watching the students. An AI tutor should support a teacher, not replace one.",
+          "**Test it on a real test.** If any school or municipality pilots an AI tutor, measure learning on a proper test before and after. Not just \"students liked it\" or \"students used it\".",
+          "**Check the language.** These trials were in English. Our students learn in Nepali and English, and AI tools still make more mistakes in Nepali. A wrong answer in a child's own language is still a wrong answer.",
+          "**Think about the student who does not reply.** One in five students ignored the tutor even in UK classrooms. In our classes, with more students and less time, that number could be higher.",
+        ],
+      },
+      {
+        heading: "My view",
+        paragraphs: [
+          "AI tutors are not useless. They seem to help students in the moment, and they cost much less than human tutors. But learning is slow, and no tool skips that.",
+          "So my advice is simple. Use AI tutors as a small part of a good lesson, with a teacher in charge, and measure what students actually learn. That is less exciting than a big launch. It is also how we avoid wasting money and time.",
+          "If you teach maths or science, have you tried an AI tutor with your students? What did you see?",
+        ],
+      },
+    ],
+  },
+  {
     slug: "teacher-ai-use-has-plateaued",
     title: "Teacher use of AI has plateaued. What it really takes",
     seoTitle: "Teacher AI Use Has Plateaued: What It Really Takes | Indra Giri",
