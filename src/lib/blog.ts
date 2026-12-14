@@ -55,6 +55,71 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "teacher-ai-use-has-plateaued",
+    title: "Teacher use of AI has plateaued. What it really takes",
+    seoTitle: "Teacher AI Use Has Plateaued: What It Really Takes | Indra Giri",
+    excerpt:
+      "Teacher use of AI has stopped rising. From training more than 100 teachers in Nepal's community schools, here is why, and what actually keeps AI in the classroom.",
+    date: "2026-12-07",
+    displayDate: "December 7, 2026",
+    category: "Teaching & Learning",
+    readTime: "4 min read",
+    tags: ["AI in education", "Teachers", "Nepal"],
+    cover: "/images/blog/teacher-ai-use-has-plateaued.svg",
+    coverAlt: "A line chart that rises steeply and then levels off into a flat plateau",
+    sourceNote:
+      "Source for the plateau figures: EdWeek Research Center survey of teachers, reported by [Government Technology, 2026](https://www.govtech.com/education/k-12/proportion-of-teachers-using-ai-powered-tools-plateaus-around-62). Nepal curriculum revision: [ShareSansar, 26 November 2026](https://www.sharesansar.com/newsdetail/ai-life-skills-and-technology-education-to-get-greater-focus-in-school-curriculum-2026-11-26).",
+    authorBio:
+      "Indra Giri is an economist and AI trainer in Kathmandu, Nepal. He works on [AI in education in Nepal](/ai/education/) and runs Sankhya AI's AI for Teachers programme for community schools.",
+    sections: [
+      {
+        paragraphs: [
+          "Teacher use of AI has stopped rising.",
+          "A recent survey of teachers in the United States (by the EdWeek Research Center) found that about 62 percent use AI in class. Last year it was 61. Before that it had almost doubled in two years. So the fast growth is over. It has levelled off.",
+          "Many people will read this as a small dip and move on. I read it as a warning.",
+        ],
+      },
+      {
+        heading: "Why the growth stops",
+        paragraphs: [
+          "I train teachers in community schools in Nepal, more than 100 so far. I see up close why the growth stops. The first wave is easy. The teachers who were going to try AI have tried it. The ones left are not against it. They are waiting for something, and no one is giving it to them.",
+        ],
+      },
+      {
+        heading: "What teachers are waiting for",
+        paragraphs: [
+          "The survey names what they are waiting for. Clear guidance from school leaders. Time to practise. Real training, not one talk. These are the same three things I hear in every school here. None of them are about the tool. All of them are about support.",
+        ],
+      },
+      {
+        heading: "We have sold tools, not support",
+        paragraphs: [
+          "Here is my honest view. We have spent three years selling tools and almost no time building support. Every month there is a new app, a new launch, a new pilot. The teacher gets a one hour session, a login, and a pat on the back. Then she goes back to a full class, a fixed syllabus and an exam that has not changed. We act surprised when the tool sits unused. We should not be.",
+          "The plateau is what happens when you keep adding tools on top of a teacher who has no room to use them.",
+        ],
+      },
+      {
+        heading: "What this means for Nepal",
+        paragraphs: [
+          "This matters for Nepal right now. The curriculum is being revised, and AI and life skills are set to get more space. That is good. But a line in a curriculum does not teach a child. A teacher does. If we write AI into the syllabus and then hand teachers the same old deal, no guidance, no practice time, one short training, we will hit the same wall. We will just hit it later.",
+        ],
+      },
+      {
+        heading: "The part we avoid saying",
+        paragraphs: [
+          "There is a harder part we avoid saying out loud. AI help is not equal. A teacher with a good phone, data and some English gets a lot from these tools. A teacher without them gets a slogan. If we push AI into every school and ignore this, we will widen the gap we say we want to close.",
+        ],
+      },
+      {
+        heading: "Measure the right thing",
+        paragraphs: [
+          "So I would stop measuring the wrong thing. The number that gets announced is how many teachers have touched AI once. That number is easy to grow and easy to celebrate. The number that matters is how many are still using it well after six months, in a real class, with real students. That number only moves with support, and support is slow, unglamorous and cheap next to the tools we keep buying.",
+          "If you work in a school, I would like to know. What would actually help you keep using AI, not just start?",
+        ],
+      },
+    ],
+  },
+  {
     slug: "ai-education-nepal-six-schools",
     // First published under this slug on 2026-11-04; the old URL redirects here.
     redirectFrom: ["six-government-schools-taught-me-about-ai"],
