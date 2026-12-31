@@ -67,3 +67,11 @@ export const websiteJsonLd = {
   inLanguage: "en",
   author: { "@id": PERSON_ID },
 };
+
+/** Home page as the profile page of the Person, so search engines treat it as his main page. */
+export const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: absUrl(),
+  mainEntity: { "@id": PERSON_ID },
+};

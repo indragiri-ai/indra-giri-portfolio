@@ -1,4 +1,5 @@
 import { posts } from "@/lib/blog";
+import { mediaArticles, featuredPaper, builtProjects } from "@/lib/data";
 import { absUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -25,6 +26,15 @@ export function GET() {
     "",
     "## Key pages",
     ...keyPages.map(([t, p]) => `- [${t}](${absUrl(p)})`),
+    "",
+    "## Free resources",
+    ...builtProjects.map((b) => `- [${b.title}](${b.url}): ${b.desc}`),
+    "",
+    "## Research paper",
+    `- [${featuredPaper.title}](${featuredPaper.url}) (arXiv)`,
+    "",
+    "## Op-eds in the national press",
+    ...mediaArticles.map((m) => `- [${m.title}](${absUrl(`/publications/press/${m.slug}`)}): ${m.venue}, ${m.date}`),
     "",
     "## Articles",
     ...[...posts]

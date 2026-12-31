@@ -131,6 +131,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />
         )}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Blog RSS feed (app/feed.xml/route.ts), so feed readers and aggregators find it. */}
+        <link rel="alternate" type="application/rss+xml" title={`${profile.name}: blog`} href={`${SITE_URL}/feed.xml`} />
         {/* Person schema: ties Indra to "AI trainer", "AI in education" and Nepal
             as an entity. Defined in lib/jsonld.ts. */}
         <JsonLd data={personJsonLd} />

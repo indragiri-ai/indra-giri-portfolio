@@ -13,7 +13,8 @@ import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/ui/PageHeader";
 import Reveal from "@/components/ui/Reveal";
 import PressMarquee from "@/components/ui/PressMarquee";
-import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import JsonLd, { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { PERSON_ID } from "@/lib/jsonld";
 import { absUrl } from "@/lib/site";
 
 const intro =
@@ -25,9 +26,24 @@ export const metadata: Metadata = {
   description: intro,
 };
 
+/* The arXiv paper, so Google Scholar style search and AI tools can link it to him. */
+const paperJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline: featuredPaper.title,
+  abstract: featuredPaper.desc,
+  url: featuredPaper.url,
+  author: featuredPaper.coauthors.map((a) =>
+    a.name === profile.name
+      ? { "@id": PERSON_ID }
+      : { "@type": "Person", name: a.name, affiliation: { "@type": "Organization", name: a.aff } },
+  ),
+};
+
 export default function PublicationsPage() {
   return (
     <>
+      <JsonLd data={paperJsonLd} />
       <BreadcrumbJsonLd trail={[{ name: "Publications", path: "/publications" }]} />
 
       <Navbar />

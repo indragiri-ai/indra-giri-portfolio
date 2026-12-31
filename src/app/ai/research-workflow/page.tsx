@@ -15,7 +15,8 @@ const service = aiServices.find((s) => s.slug === "research-workflow")!;
 export const metadata: Metadata = {
   alternates: { canonical: absUrl("/ai/research-workflow") },
   title: `AI in the Research Workflow | ${profile.name}`,
-  description: service.intro,
+  description:
+    "How I use AI in research: survey design, literature reviews, qualitative coding and data cleaning, and the human checks that keep results reliable.",
 };
 
 export default function AIResearchWorkflowPage() {
