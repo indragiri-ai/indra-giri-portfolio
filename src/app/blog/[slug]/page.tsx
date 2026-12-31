@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import InlineText from "@/components/blog/InlineText";
+import ShareButtons from "@/components/blog/ShareButtons";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import { posts, getPost, getRedirectTarget } from "@/lib/blog";
 import { profile } from "@/lib/data";
@@ -172,6 +173,12 @@ export default async function BlogPostPage({
           <p className="mt-6 border-l-2 border-accent pl-5 text-lg leading-relaxed text-muted">
             {post.excerpt}
           </p>
+          <ShareButtons
+            url={absUrl(`/blog/${post.slug}`)}
+            title={post.title}
+            label="Share"
+            className="mt-6"
+          />
         </header>
 
         <figure className="mt-10 overflow-hidden rounded-2xl border border-line/10 bg-surface">
@@ -249,9 +256,15 @@ export default async function BlogPostPage({
 
         {post.sourceNote && (
           <p className="mt-10 border-t border-line/10 pt-6 text-sm leading-relaxed text-muted">
-            {post.sourceNote}
+            <InlineText text={post.sourceNote} />
           </p>
         )}
+
+        <ShareButtons
+          url={absUrl(`/blog/${post.slug}`)}
+          title={post.title}
+          className="mt-10 border-t border-line/10 pt-8"
+        />
 
         {/* link up to the AI in education pillar page */}
         {overviewPostSlugs.includes(post.slug) && (
