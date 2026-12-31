@@ -55,6 +55,91 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "most-teachers-taught-themselves-ai-now-what",
+    title: "Most teachers taught themselves AI. Now what?",
+    seoTitle: "Most teachers taught themselves AI. Now what? Lessons for Nepal",
+    excerpt:
+      "New reports from India and California found what a Nepal study found earlier: most teachers learnt AI on their own. What support they need now.",
+    date: "2026-12-31",
+    displayDate: "December 31, 2026",
+    category: "Teaching & Learning",
+    readTime: "5 min read",
+    tags: ["AI in education", "Teachers", "Nepal"],
+    cover: "/images/blog/most-teachers-taught-themselves-ai-now-what.svg",
+    coverAlt: "A small figure climbing a staircase alone, ahead of a larger block that trails behind",
+    sourceNote:
+      "Sources: TeamLease EdTech, \"The AI-Ready Educator\" report (reported by The Tribune, 17 December 2026). California Department of Education AI working group report under SB 1288 (reported by The Almanac, 21 December 2026). Ministry of Education and Sports and British Council Nepal, AI4ED Nepal report, August 2026 (reported by The Kathmandu Post and Kantipur, 2 October 2026). Related: [Teacher use of AI has plateaued. What it really takes](/blog/teacher-ai-use-has-plateaued/) and [Do AI tutors help students learn?](/blog/do-ai-tutors-help-students-learn/)",
+    authorBio:
+      "Indra Giri is an economist and AI trainer in Kathmandu, Nepal. He works on [AI in education in Nepal](/ai/education/) and runs Sankhya AI's AI for Teachers programme for community schools.",
+    sections: [
+      {
+        paragraphs: [
+          "Two new reports came out this month, one from India and one from California. They found the same thing a study in Nepal found earlier this year. Most teachers who use AI learnt it on their own. Very few got any training from their school or college.",
+          "That is good news and a warning at the same time.",
+        ],
+      },
+      {
+        heading: "What the new reports say",
+        paragraphs: [
+          "**India.** On 17 December, TeamLease EdTech published a report based on 3,420 responses from teachers in colleges and universities. 83.3 % said they use AI regularly in their teaching. But 71.9 % built their AI skills on their own. Only 6.1 % got any training from their institution. Among teachers with less than five years of experience, 82.7 % are self-taught. And only 4.9 % said their whole institution had changed how it assesses students because of AI.",
+          "**California.** A report from the state's AI working group, covered in the press on 21 December, says AI use in schools is moving faster than the rules for it. Some districts give teachers several days of AI training. Others give nothing. Teachers described it as a lottery. The report also makes a point I agree with: training on one company's platform is not the same as AI literacy. It asks the state to fund AI training for every teacher every year, and to make sure AI is never the only basis for decisions on grades or discipline.",
+        ],
+      },
+      {
+        heading: "Nepal found the same thing",
+        paragraphs: [
+          "In August, the Ministry of Education and Sports and British Council Nepal published a study of 815 teachers from all seven provinces. 76 % had already used tools like ChatGPT, Gemini, Google Lens or Google Translate. Most had learnt on their own.",
+          "The study found three more things worth repeating.",
+        ],
+        list: [
+          "**There is a gender gap.** About 80.5 % of male teachers had used AI, against 71.3 % of female teachers. Household and care work leaves women teachers less time for learning.",
+          "**Teachers see the obvious risks, but not all of them.** They worry about wrong answers and students copying homework. They know much less about bias, consent and keeping students' data safe.",
+          "**Mentoring mattered more than the tool.** In one part of the study, 21 teachers from Grade 2 to Grade 10 used AI in class for eight weeks. What made the difference was mentoring and time to reflect, not the AI itself.",
+        ],
+      },
+      {
+        paragraphs: [
+          "So we have three very different places. Nepal, India and California. Rich and poor. Schools and universities. The pattern is the same. Teachers moved first. The system is behind them.",
+        ],
+      },
+      {
+        heading: "Why self-taught is not enough",
+        paragraphs: [
+          "Being self-taught is not a bad thing. It shows teachers are curious and willing. But when everyone learns alone, some things go wrong.",
+        ],
+        list: [
+          "Many use AI like a search engine. One short question, one answer, copy and paste.",
+          "Nobody tells them what should never go into an AI tool, like a student's name, marks or photo.",
+          "Nobody teaches them to check the answer before it reaches the class.",
+          "Teachers with the least free time, often women and older teachers, fall further behind.",
+        ],
+      },
+      {
+        paragraphs: [
+          "In the community schools where I have trained teachers, the questions are always practical. Can I use AI to make a question paper? Should I tell students a worksheet was made with AI? What do I do when a student hands in homework written by AI? Right now each teacher answers these alone.",
+        ],
+      },
+      {
+        heading: "What support should look like",
+        paragraphs: [
+          "**1. Short school guidance, now.** A school does not need to wait for a national standard. One page is enough to start: what AI can be used for, what must always be checked, what must never be typed into an AI tool, and how to talk to students about it.",
+          "**2. Training with follow-up, not one-day events.** A one-day workshop gives a start. What keeps teachers going is someone to ask when something does not work, and seeing what colleagues have made. A phone group after the training costs almost nothing.",
+          "**3. Training that fits teachers' time.** The gender gap is a design problem, not a talent problem. If training is only on Saturdays, far from home, in long blocks, many women teachers cannot come. Short sessions in school hours and material they can watch later on a phone will reach more people.",
+          "**4. Teach checking, not only using.** The most useful AI skill for a teacher is not a perfect prompt. It is reading the answer with care: checking numbers, dates and the Nepali context, and deciding what is fit for the class. Teachers who learn this will pass it on to students.",
+          "**5. Count the right thing.** The easy number is how many teachers attended a training. The number that matters is how many still use AI well after six months.",
+        ],
+      },
+      {
+        heading: "What this means for Nepal now",
+        paragraphs: [
+          "The government has said it wants AI-supported learning in 10,000 community schools. If the tools arrive before the support, we will end up where India and California are now: lots of use, very little guidance, and a lottery for who gets help.",
+          "The good news is that we can learn from them before we spend the money.",
+          "Teachers have already found their way to AI. Now the system has to catch up with them.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "do-ai-tutors-help-students-learn",
     title: "Do AI tutors help students learn? A new trial gives an honest answer",
     seoTitle: "Do AI Tutors Help Students Learn? What a New Trial Shows | Indra Giri",
