@@ -195,6 +195,50 @@ export const trainingDeliveries: TrainingDelivery[] = [
   },
 ];
 
+/* ── Training FAQ (/ai/training) ─────────────────────────────── */
+
+/**
+ * Shown in full on /ai/training and mirrored word for word in FAQPage JSON-LD.
+ * Plain text only. Keep every answer to facts already stated elsewhere on the site.
+ */
+export const trainingFaq = {
+  heading: "Questions about the training",
+  items: [
+    {
+      q: "Who is this AI training for?",
+      a: "School teachers, university students and faculty, and professional teams in Nepal. I have run sessions at Kathmandu University School of Management, Pashupati Mitra School, Durbar High School and Sewa Sadan School.",
+    },
+    {
+      q: "Do participants need a technical background?",
+      a: "No. A phone or laptop and a free account are enough. We work on the tasks people already do, such as lesson plans, question papers, reports or data, so nobody has to learn to code.",
+    },
+    {
+      q: "Which AI tools do you teach?",
+      a: "Mostly the free versions of Gemini, Gemini Notebook, ChatGPT and Claude. The focus is on skills that carry over from one tool to the next: how to ask well, how to check the answer, and what not to share.",
+    },
+    {
+      q: "Can the training be in Nepali?",
+      a: "Yes. Sessions run in Nepali, English or a mix of both, and we practise with Nepali and English material.",
+    },
+    {
+      q: "How long is a training session?",
+      a: "It depends on the group. It can be a single session for a school staff room or a program over several days for a university cohort. I plan it around what the group needs to be able to do afterwards.",
+    },
+    {
+      q: "How do you know the training works?",
+      a: "Teachers fill in a short survey before and after the session, and I follow up afterwards to see what they are still using. That tells us what changed, not just whether people enjoyed the day.",
+    },
+    {
+      q: "Is there anything to use after the training?",
+      a: "Yes. AI for Teachers: A Practical Handbook is free and open to anyone. It walks through the same tools and steps we cover in the sessions.",
+    },
+    {
+      q: "How can my school, municipality or organisation book a training?",
+      a: "Send me a message through the contact form on this site. Tell me who will be in the room and what they need to do with AI, and I will suggest a plan.",
+    },
+  ],
+};
+
 /* ── The AI awareness report ─────────────────────────────────── */
 
 export const aiReport = {

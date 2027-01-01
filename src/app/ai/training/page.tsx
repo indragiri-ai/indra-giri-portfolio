@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IconArrowRight, IconCamera, IconBook, IconExternalLink } from "@tabler/icons-react";
 import { profile, builtProjects, trainings } from "@/lib/data";
-import { aiServices, trainingDeliveries } from "@/lib/ai";
+import { aiServices, trainingDeliveries, trainingFaq } from "@/lib/ai";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/ui/PageHeader";
 import Reveal from "@/components/ui/Reveal";
 import { asset } from "@/lib/utils";
-import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import JsonLd, { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { absUrl } from "@/lib/site";
 
 const service = aiServices.find((s) => s.slug === "training")!;
@@ -22,10 +22,22 @@ export const metadata: Metadata = {
     "Practical AI training in Nepal for schools, universities and professionals, including dedicated AI in education programs for teachers.",
 };
 
+/* Same text as the visible FAQ section below. */
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: trainingFaq.items.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 export default function AITrainingPage() {
   return (
     <>
       <BreadcrumbJsonLd trail={[{ name: "AI", path: "/ai" }, { name: "Training", path: "/ai/training" }]} />
+      <JsonLd data={faqJsonLd} />
 
       <Navbar />
       <main className="mx-auto max-w-content px-6 pb-28 pt-36 sm:px-10 lg:pt-44">
@@ -199,6 +211,23 @@ export default function AITrainingPage() {
             </Reveal>
           ))}
         </div>
+
+        {/* FAQ: shown in full, with the same text in FAQPage JSON-LD above */}
+        <section id="faq" className="mt-20 max-w-3xl">
+          <Reveal>
+            <div className="fig-label mb-8">{trainingFaq.heading}</div>
+          </Reveal>
+          <div className="space-y-4">
+            {trainingFaq.items.map((f, i) => (
+              <Reveal key={f.q} delay={i * 0.04}>
+                <div className="panel p-7">
+                  <h3 className="font-display text-xl font-bold leading-snug text-fg">{f.q}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">{f.a}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
 
         <Reveal>
           <div className="mt-20 rounded-2xl border border-accent/25 bg-accent/[0.06] p-8 sm:p-10">

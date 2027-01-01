@@ -18,7 +18,8 @@ const intro =
 export const metadata: Metadata = {
   alternates: { canonical: absUrl("/research") },
   title: `Research | ${profile.name}`,
-  description: intro,
+  description:
+    "Impact evaluations, value chain studies, market and social research for international organisations, governments and universities in Nepal and India.",
 };
 
 export default function ResearchPage() {

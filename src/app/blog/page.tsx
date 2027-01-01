@@ -7,13 +7,15 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/ui/Reveal";
 import { asset } from "@/lib/utils";
-import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import JsonLd, { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { PERSON_ID } from "@/lib/jsonld";
 import { absUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: absUrl("/blog") },
-  title: `Blog & Articles | ${profile.name}`,
-  description: blogIntro,
+  title: `Blog: AI in Education and AI in Nepal | ${profile.name}`,
+  description:
+    "Practical articles on AI in education, AI training for teachers and AI policy in Nepal, written from classroom training and field research.",
 };
 
 export default function BlogPage() {
@@ -23,6 +25,21 @@ export default function BlogPage() {
   return (
     <>
       <BreadcrumbJsonLd trail={[{ name: "Blog", path: "/blog" }]} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: `${profile.name}: AI in education and AI in Nepal`,
+          url: absUrl("/blog"),
+          author: { "@id": PERSON_ID },
+          blogPost: sorted.map((p) => ({
+            "@type": "BlogPosting",
+            headline: p.title,
+            url: absUrl(`/blog/${p.slug}`),
+            datePublished: p.date,
+          })),
+        }}
+      />
       <Navbar />
       <main className="mx-auto max-w-content px-6 pb-28 pt-36 sm:px-10 lg:pt-44">
         <Reveal>
